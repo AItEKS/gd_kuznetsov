@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://c0onuueolmloi"]
+
+[ext_resource type="Texture2D" uid="uid://dh48ynkdkogl4" path="res://assets/background.jpg" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://dkljys17802kf" path="res://scripts/main.gd" id="1_rarhs"]
+[ext_resource type="PackedScene" uid="uid://04eswans8stm" path="res://scenes/Player.tscn" id="2_rvslj"]
+[ext_resource type="PackedScene" uid="uid://cg38ms1c6moi4" path="res://scenes/Asteroid.tscn" id="3_0bbpv"]
+[ext_resource type="PackedScene" uid="uid://v8n5vvbivhb2" path="res://scenes/Enemy.tscn" id="5_vcsgt"]
+
+[node name="Main" type="Node2D" unique_id=893832425]
+script = ExtResource("1_rarhs")
+
+[node name="Background" type="Sprite2D" parent="." unique_id=1578284078]
+position = Vector2(508.24997, 382.99997)
+scale = Vector2(1.0092773, 1.0026041)
+texture = ExtResource("1_elqb8")
+
+[node name="Player" parent="." unique_id=1684195712 instance=ExtResource("2_rvslj")]
+position = Vector2(384, 449)
+
+[node name="Asteroid" parent="." unique_id=264510080 instance=ExtResource("3_0bbpv")]
+position = Vector2(684, 370)
+
+[node name="Enemy" parent="." unique_id=2003423616 instance=ExtResource("5_vcsgt")]
+position = Vector2(204, 297)
+
+[node name="Enemies" type="Node2D" parent="." unique_id=1621983724]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=101929383]
+
+[node name="LifetimeLabel" type="Label" parent="HUD" unique_id=2137677338]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 300.0
+offset_bottom = 48.0
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 24
+text = "Время жизни: 0.0 с"
